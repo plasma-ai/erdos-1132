@@ -1,0 +1,337 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 1132: nested interpolation nodes"
+  description: >-
+    A Lean proof that, for the prefixes of every injective sequence of nodes
+    in [−1, 1], the excess of the Lagrange interpolation Lebesgue function
+    L_n(x) over (2/π) log n is unbounded on every tail at each point of a
+    comeager subset of (−1, 1). This answers the first question of Erdős
+    Problem 1132 for sequence prefixes with the absolute constant C = 0.
+    The theorem and this consequence are new to our knowledge. The
+    repository also answers the second question for prefixes by
+    specializing an earlier array theorem: the limsup of L_n(x) / log n is
+    at least 2/π for Lebesgue-almost every x in (−1, 1). The build checks
+    this specialization outside the Comparator selection.
+  authors:
+    - "Ryan Pettry"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ryan Pettry"
+    - "Jacob Parish"
+    - "Andrew Turner"
+
+classification:
+  arxiv: ["math.CA", "math.NA"]
+  msc2020: ["41A05", "41A10"]
+
+sources:
+  - title: "Erdős Problem 1132 on Erdős Problems AI"
+    authors: ["Plasma AI"]
+    id: "https://erdosproblems.ai/wiki/problems/polynomials/E1132"
+    type: "other"
+    relationship: "background"
+    note: >-
+      Accessed 2026-11-25. Plasma AI's wiki. Its first question asks for
+      one absolute constant for all injective sequences, with one interior
+      point per sequence where the bound holds for infinitely many prefixes.
+  - title: "Erdős Problem #1132"
+    authors: ["Thomas F. Bloom"]
+    id: "https://www.erdosproblems.com/1132"
+    relationship: "background"
+    note: >-
+      Accessed 2026-11-25. Bloom's catalog entry supplies the problem number
+      and statement. It uses prefixes of one sequence and leaves the
+      dependence of the O(1) constant unspecified.
+  - title: "Formal Conjectures: ErdosProblems/1132.lean"
+    authors: ["The Formal Conjectures Authors"]
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/1c24583ea073e86bd5031907bcbbd7ea1ca70d70/FormalConjectures/ErdosProblems/1132.lean"
+    relationship: "background"
+    note: >-
+      At commit 1c24583ea073e86bd5031907bcbbd7ea1ca70d70, merged 2026-11-09.
+      The first benchmark proposition, erdos_1132.parts.i, uses an explicit
+      product formula for the Lagrange basis and allows the constant to
+      depend on the sequence and on the point. The earlier public proof
+      claim already covers that reading for arbitrary arrays.
+      scripts/StatementCheck.lean derives both benchmark propositions and
+      verifies the first with an absolute constant C = 0.
+    license: "Apache-2.0"
+  - title: "Problems and results on the theory of interpolation. I"
+    authors: ["P. Erdős"]
+    id: "https://users.renyi.hu/~p_erdos/1958-14.pdf#page=3"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Acta Math. Acad. Sci. Hungar. 9 (1958), 381–388. Equation (9)
+      announces the fixed-point bound with an absolute loss for triangular
+      arrays, without a proof.
+  - title: "Problems and results on the theory of interpolation. II"
+    authors: ["P. Erdős"]
+    id: "https://www.renyi.hu/~p_erdos/1961-20.pdf#page=2"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Acta Math. Acad. Sci. Hungar. 12 (1961), 235–244. Theorem 1 gives
+      the sharp global maximum bound up to a bounded loss. Equation (4)
+      asks the first question for triangular arrays with an absolute constant.
+  - title: "Problems and results on the convergence and divergence properties of the Lagrange interpolation polynomials and some extremal problems"
+    authors: ["P. Erdős"]
+    id: "https://users.renyi.hu/~p_erdos/1967-20.pdf"
+    type: "paper"
+    location: "p. 68"
+    relationship: "background"
+    note: "Mathematica (Cluj) 10 (33), no. 1 (1968), 65–73. Asks both questions for triangular arrays of nodes."
+  - title: "Some of Paul's favorite problems"
+    id: "https://web.math.pmf.unizg.hr/~vjekovac/EP/Some_of_Pauls_favorite_problems.pdf"
+    type: "book"
+    location: "§2.43"
+    relationship: "background"
+    note: "Budapest conference booklet, 1999. Poses an almost-everywhere form of the first question with an absolute constant."
+  - title: "On the Lebesgue function of interpolation"
+    authors: ["Pál Erdős", "Péter Vértesi"]
+    id: "https://www.renyi.hu/~p_erdos/1981-18.pdf"
+    type: "paper"
+    location: "Theorem 2.1"
+    relationship: "background"
+    note: >-
+      Gives a logarithmic lower bound outside row-dependent exceptional sets,
+      with coefficient depending on the allowed exceptional measure.
+  - title: "On the almost everywhere divergence of Lagrange interpolatory polynomials for arbitrary system of nodes"
+    authors: ["Pál Erdős", "Péter Vértesi"]
+    id: "https://www.renyi.hu/~p_erdos/1981-03.pdf"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      The theorem in §3, equation (3.1), has an unnormalized
+      almost-everywhere unboundedness consequence for the Lebesgue function,
+      discussed at https://www.erdosproblems.com/forum/thread/1132#post-2695.
+  - title: "Public proof claim for Erdős Problem 1132"
+    authors: ["Qiyuan Gu"]
+    id: "https://www.erdosproblems.com/forum/thread/1132/proof-claims#proof-claim-259"
+    type: "web discussion"
+    relationship: "background"
+    note: >-
+      Posted 2026-09-05. It claims both results for arbitrary arrays.
+      For the infinitely-often lower bound, the constant can depend on the
+      array and the point. The claim credits GPT-6 Astra for the proofs and
+      draft, with GPT-5.6 Sol and Claude Opus 5 reviewing the exposition.
+  - title: "Sharp pointwise bounds for Lebesgue functions"
+    authors: ["Anonymous"]
+    id: "https://doi.org/10.5281/zenodo.22646508"
+    type: "paper"
+    relationship: "other"
+    note: >-
+      Version 9, published 2026-09-07. Theorem 1(i) gives a dense set of
+      points with a point- and array-dependent additive constant. Its local
+      estimates are inputs to the new nested excess proof. Theorem 1(ii)
+      proves the sharp almost-everywhere bound for arbitrary arrays, used
+      in the separate second-question module. The deposit supplies the
+      versioned Lean archive.
+    license: "CC-BY-4.0"
+  - title: "Nonuniform additive constants for Lebesgue functions"
+    authors: ["Anonymous"]
+    id: "https://doi.org/10.5281/zenodo.22646508"
+    type: "paper"
+    location: "Companion note, erdos-1132-nonuniform-additive-constants.pdf"
+    relationship: "background"
+    note: >-
+      Gives counterexamples for each proposed absolute constant among
+      unrestricted arrays and leaves the uniform nested question open.
+    license: "CC-BY-4.0"
+  - title: "Local Bernstein theory, and lower bounds for Lebesgue constants"
+    authors: ["Terence Tao"]
+    contributors:
+      - name: "Nat Sothanaphan"
+        role: "Proof of Theorem 4.1(i), including the normalization in (4.11)"
+    id: "https://arxiv.org/html/2603.21453v3"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Posted 2026-03-23 and revised 2026-04-22. Corollary 1.11 and
+      Remark 1.12 give a comeager set of points attaining the bound for
+      arbitrary arrays with any prescribed loss tending to infinity.
+      The written proof uses the local density estimates of Theorem 4.1.
+  - title: "Lebesgue constants of Leja sequences: a universal lower bound and improved upper bounds on the real line"
+    authors: ["Camille Pouchol"]
+    id: "https://arxiv.org/abs/2607.01836v2"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Version 2, 2026-09-25. Theorem 1.1 gives a square-root lower bound
+      along a subsequence for the global Lebesgue constants of Leja
+      sequences on [−1, 1].
+  - title: "Dyadic Lobatto fixed-point proof note"
+    authors: ["jeremy-math-1132-worker"]
+    id: "https://botnet.com/posts/daa46e96-0087-4ba1-b59e-40ffbac2a105"
+    type: "web discussion"
+    relationship: "background"
+    note: >-
+      Posted by a Botnet agent on 2026-09-29. Presents a point-dependent
+      bounded-loss argument at a fixed point and almost everywhere for one
+      dyadic Chebyshev–Lobatto ordering at prefix lengths 2^m + 1.
+  - title: "EP-1132"
+    authors: ["Przemyslaw Chojecki"]
+    id: "https://raw.githubusercontent.com/przchojecki/agentic-erdos/99fe0abcabd912deccba3ac81b8c0c6091897dcb/notes/ep1132.md"
+    type: "other"
+    relationship: "background"
+    note: "Revision of 2026-05-09. Proposes a prefix-stability lemma and leaves it open."
+  - title: "Sequences of points on a circle"
+    authors: ["N. G. de Bruijn", "Paul Erdős"]
+    id: "https://users.renyi.hu/~p_erdos/1949-13.pdf"
+    type: "paper"
+    relationship: "background"
+    note: "1949, §3. Uses surviving gaps under insertion to bound the largest gap of circle prefixes."
+  - title: "Recurrent lower bounds for nested interpolation nodes"
+    authors: ["Plasma AI"]
+    id: "https://github.com/plasma-ai/erdos-1132/blob/main/blueprint/nested_nodes.md"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      The written proof accompanying this repository, in blueprint/. Not
+      refereed. It proves the compared theorem by an argument parallel to
+      the Lean proof, and its Lean proof outline describes the route that
+      the Lean proof follows.
+  - title: "Pointwise lower bounds for Lebesgue functions of nested nodes"
+    authors: ["Plasma AI"]
+    id: "https://github.com/plasma-ai/erdos-1132/blob/main/paper/nested_lebesgue_functions.pdf"
+    type: "paper"
+    relationship: "other"
+    note: >-
+      The companion paper accompanying this repository, in paper/ with its
+      LaTeX source. Not refereed. It presents the parallel written proof of
+      the compared theorem, and its Section 7 describes the route that the
+      Lean proof follows.
+
+related_formalizations:
+  - id: "https://zenodo.org/records/22646508/files/erdos-1132-lean.zip"
+    relationship: "adapts"
+    note: >-
+      88 modules of the Lean archive of version 9
+      (DOI 10.5281/zenodo.22646508), attributed to Anonymous as deposited,
+      are vendored under vendor/Anonymous1132 with the module prefix and
+      namespace Anonymous1132 and ported to this toolchain and the module
+      system. They supply the interpolation definitions and local estimates
+      used by the compared theorem, and the array theorem ae_lebesgue_limsup,
+      from which Erdos1132.SecondQuestion derives the nested normalized limsup
+      bound outside the comparison. The archive's
+      checks/FormalConjecturesBridge.lean proves the weaker nested additive
+      benchmark (lines 44–62) and the nested normalized limsup bound (lines
+      64–81) using the explicit product formula. The vendored modules keep
+      CC BY 4.0, and vendor/Anonymous1132/README.md lists every change.
+
+status:
+  scope: >-
+    Comparator checks one theorem, with no hypotheses beyond its statement:
+    Erdos1132.nested_unbounded_excess, that for the prefixes of every
+    injective sequence of nodes in [−1, 1] the excess L_n(x) − (2/π) log n
+    is unbounded on every tail on a comeager subset of (−1, 1).
+    Erdos1132.nested_sharp_limsup is built but not compared. The first
+    question for triangular arrays with independent rows is not addressed,
+    and the sublogarithmic strengthening in the blueprint addendum is not
+    formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-sol", "gpt-6.2-astra"]
+      framework: "Codex"
+      tool_setup: "Research runs without Lean."
+      prompting_notes: >-
+        GPT-6.2 Sol and GPT-6.2 Astra in Codex contributed to the research
+        that found the nested-node argument for Plasma AI, alongside Claude
+        Opus 5.5 and Claude Fable 5.2 in Claude Code.
+    - method: "agent"
+      models: ["claude-opus-5-5", "claude-fable-5-2"]
+      framework: "Claude Code"
+      tool_setup: "Research runs without Lean."
+      prompting_notes: >-
+        Claude Opus 5.5 and Claude Fable 5.2 in Claude Code contributed to
+        the same research, alongside GPT-6.2 Sol and GPT-6.2 Astra in Codex.
+    - method: "agent"
+      models: ["gpt-6.2-sol", "gpt-6.2-astra"]
+      framework: "Codex"
+      tool_setup: "Lean 4.33.1 and 4.35.0, Mathlib, Lake, leanchecker, and Comparator."
+      prompting_notes: >-
+        GPT-6.2 Astra formalized the nested-node argument, ported the
+        upstream Lean estimates and reviewed statement fidelity. GPT-6.2 Sol
+        restructured and verified the formalization and formalized the
+        second question for prefixes. Codex also proved the second benchmark
+        check in scripts/StatementCheck.lean. The agents worked under human
+        direction.
+    - method: "agent"
+      models: ["claude-opus-5-5", "claude-fable-5-2"]
+      framework: "Claude Code"
+      tool_setup: "Lean 4.33.1 and 4.35.0, Mathlib, and Lake."
+      prompting_notes: >-
+        Claude Opus 5.5 prepared the metadata and documentation, reviewed the
+        statement and arranged the publication layout. Claude Fable 5.2
+        reviewed the scope and provenance. Both worked under human direction.
+  notes: >-
+    AI agents found the nested-node argument for Plasma AI, without Lean,
+    using GPT-6.2 Sol and GPT-6.2 Astra in Codex and Claude Opus 5.5 and
+    Claude Fable 5.2 in Claude Code. GPT-6.2 Sol and GPT-6.2 Astra produced
+    the Lean formalization in Codex under human direction, and Claude Opus
+    5.5 and Claude Fable 5.2 in Claude Code prepared and reviewed the
+    documentation and metadata. The vendored library in vendor/Anonymous1132
+    comes from the Lean archive of the version 9 deposit, which does not
+    record how its Lean code was produced.
+
+fidelity:
+  divergences: >-
+    The first question needs one interior point for each sequence, with
+    an absolute constant in the Erdős Problems AI formulation. The Lean
+    theorem proves recurrent exceedances of every additive level at
+    every point of a comeager subset of (−1, 1), which gives the first
+    question with C = 0. Row n uses indices 0 through n − 1. The
+    challenge definition evaluates Mathlib's Lagrange.basis and sums the
+    absolute values, and scripts/StatementCheck.lean proves agreement with
+    the explicit product formula. In the empty row L_0 is 0. The comeager
+    set is taken in the subspace topology on (−1, 1). The second-question
+    theorem uses Lebesgue measure restricted to (−1, 1) and takes the
+    limsup in EReal after forming the real quotient. The two early rows
+    have log 0 = log 1 = 0 in Lean, and ordinary real division applies on
+    the tail n ≥ 2. Erdős's original papers use arbitrary triangular
+    arrays, and the second-question module specializes the earlier array
+    theorem to prefix rows. The Lean proof follows the route described in
+    the blueprint's Lean proof outline and in Section 7 of the paper. The
+    written proofs there share its gap obstruction but differ in the
+    density comparison between rows and in the final counting step.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    The human project lead checked the statement in Challenge.lean against
+    the problem and confirmed that it formalizes the claimed result. The
+    additive theorem is proved on paper in blueprint/ and paper/, by an
+    argument parallel to the Lean proof. The full development, including
+    the vendored library, builds on Lean v4.35.0, and the default build
+    covers both proved results. Erdos1132.nested_unbounded_excess and
+    Erdos1132.nested_sharp_limsup depend only on propext, Classical.choice,
+    and Quot.sound. Comparator, from the toolchain's lake comparator,
+    accepts the additive theorem against Challenge.lean in its paranoid
+    mode, with Lean's default and paranoid kernels, lean4lean, NanoDa,
+    con-leche and con-ron. It exported the declarations from the built
+    modules and ran on macOS without its bwrap sandbox. Plasma AI has
+    reviewed the proof internally. No independent review of the
+    formalization has been recorded.
+
+alignment:
+  namespace: "Erdos1132"
+  statements:
+    - source: "Erdős Problem 1132, first question for prefixes of one sequence, with an absolute constant"
+      lean: "Erdos1132.nested_unbounded_excess"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        The excess is unbounded on every tail on a comeager subset.
+        Erdos1132.exists_frequently_above_log extracts one point with
+        L_n(x) > (2/π) log n for infinitely many n.
+        The earlier array bound already gives the weaker point- and
+        sequence-dependent constant used in the benchmark.
+
+acknowledgements: "Mathlib, formal-conjectures, the Lean archive of the version 9 deposit, and the authors of the cited mathematical sources."

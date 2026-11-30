@@ -1,0 +1,31 @@
+name = "Erdos1132"
+defaultTargets = ["Anonymous1132", "Erdos1132", "Challenge", "Solution"]
+
+# No silently-introduced implicit binders anywhere in the corpus.
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.35.0"
+
+# Import closures of the estimates used by the additive-excess proof and of
+# `Anonymous1132.AlmostEverywhere.Main`, from the version 9 Lean archive
+# (Anonymous, doi:10.5281/zenodo.22646508), under the module prefix `Anonymous1132`.
+[[lean_lib]]
+name = "Anonymous1132"
+srcDir = "vendor/Anonymous1132"
+globs = ["Anonymous1132.+"]
+
+[[lean_lib]]
+name = "Erdos1132"
+globs = ["Erdos1132.+"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
