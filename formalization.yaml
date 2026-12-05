@@ -15,12 +15,10 @@ project:
     at least 2/π for Lebesgue-almost every x in (−1, 1). The build checks
     this specialization outside the Comparator selection.
   authors:
-    - "Ryan Pettry"
+    - "Plasma AI"
   license: "Apache-2.0"
   responsible_maintainers:
-    - "Ryan Pettry"
-    - "Jacob Parish"
-    - "Andrew Turner"
+    - "Plasma AI"
 
 classification:
   arxiv: ["math.CA", "math.NA"]
