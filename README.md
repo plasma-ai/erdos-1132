@@ -18,6 +18,8 @@ Plasma AI found the proof of the first theorem and wrote the Lean formalization 
 
 The [companion paper](paper/nested_lebesgue_functions.pdf) and the Markdown [blueprint](blueprint/nested_nodes.md) give a parallel written proof of the first theorem. The Lean proof follows the route described in the next section, in the blueprint's Lean proof outline and in Section 7 of the paper. The written proof shares its gap obstruction but compares the densities of nested rows differently and ends by summing over a geometric sequence of rows.
 
+This formalization has been [registered in Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000010).
+
 ## The argument
 
 The Lean proof of the unbounded additive excess runs as follows.
